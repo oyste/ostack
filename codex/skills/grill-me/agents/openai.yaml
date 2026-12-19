@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grill Me"
+  short_description: "Resolve open design decisions before coding"
+policy:
+  allow_implicit_invocation: false

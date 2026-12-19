@@ -47,6 +47,8 @@ Type `/<skill>` to run a skill. Most pstack skills only run when typed.
 
 | Skill | What it does | Try |
 |---|---|---|
+| `grill-me` | When a plan is vague, checks the repo and asks about decisions that change the outcome. Returns a brief with an acceptance check | `/grill-me how should export retries work?` |
+| `improve-codebase-architecture` | When one change keeps touching many files, traces the cause and ranks up to three refactors with risks and checks | `/improve-codebase-architecture job retries` |
 | `architect` | Sketches types, signatures and modules before code, then stays in the loop while it is built | `/architect a rate limiter for the public API` |
 | `arena` | Runs several attempts at the same task, picks the best base and grafts in the best parts of the rest | `/arena the cache key design` |
 | `swarm` | Splits work across parallel workers and returns one report | `/swarm check every endpoint for missing auth` |
@@ -154,17 +156,26 @@ For PR work, sign in to GitHub with `gh auth login`. In T3 Code, `$babysit-pr` u
 | `tdd` | Writes a failing test first, then the fix | `$tdd fix the off-by-one in pagination` |
 | `correct` | Turns mistakes agents keep repeating into checks that make them impossible | `$correct` |
 | `why` | Explains why code is the way it is, citing commits and PR discussions | `$why is the retry limit 3?` |
+| `grill-me` | When a plan is vague, checks the repo and asks about decisions that change the outcome. Returns a brief with an acceptance check | `$grill-me how should export retries work?` |
+| `improve-codebase-architecture` | When one change keeps touching many files, traces the cause and ranks up to three refactors with risks and checks | `$improve-codebase-architecture job retries` |
 | `sharpen` | Rewrites your prompt into a deeper version of the task | `$sharpen <your prompt>` |
 | `bro` | Restates the last reply in plain words | `$bro` |
 | `unslop` | Cuts AI tells from text | `$unslop this README` |
 
 ## Thanks
 
-ostack started as a copy of these projects and grew from there. Thank you to their authors. Their licenses are in `licenses/`.
+Thanks to the authors of the projects behind ostack. Their licenses are in [licenses/](licenses/).
 
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack) by poteto
 - [tstack](https://github.com/t3dotgg/tstack) by Theo Browne
 - [ponytail](https://github.com/dietrichgebert/ponytail) by Dietrich Gebert
+
+Matt Pocock’s [skills](https://github.com/mattpocock/skills) provided two more workflows under the [MIT license](licenses/mattpocock-skills.txt).
+
+- [grill-me](https://github.com/mattpocock/skills/tree/349eb107553f051004ac8fb48323ba4e0e804193/skills/productivity/grill-me) includes the interview from [grilling](https://github.com/mattpocock/skills/tree/349eb107553f051004ac8fb48323ba4e0e804193/skills/productivity/grilling).
+- [improve-codebase-architecture](https://github.com/mattpocock/skills/tree/349eb107553f051004ac8fb48323ba4e0e804193/skills/engineering/improve-codebase-architecture) uses the module review from [codebase-design](https://github.com/mattpocock/skills/tree/349eb107553f051004ac8fb48323ba4e0e804193/skills/engineering/codebase-design).
+
+Both ostack adaptations run only when invoked, work read-only, and report in chat. They need no companion skills or separate setup.
 
 ## License
 
