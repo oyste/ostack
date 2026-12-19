@@ -65,7 +65,7 @@ Type `/<skill>` to run a skill. Most pstack skills only run when typed.
 |---|---|---|
 | `blast-radius` | Finds what a change breaks outside the diff, and proves the one fact it is safe because of | `/blast-radius of this branch` |
 | `council` | Three models from different providers review until they agree | "council on this diff" |
-| `sol-loop` | GPT Sol reviews the change in a loop until both agents agree | "sol loop" |
+| `sol-loop` | GPT Sol reviews the change for up to three rounds by default | "sol loop" |
 | `benchmark-checklist` | Checks a perf number before you report it | `/benchmark-checklist` after a benchmark run |
 | `correct` | Turns mistakes agents keep repeating into checks that make them impossible | `/correct` |
 
@@ -73,12 +73,13 @@ Type `/<skill>` to run a skill. Most pstack skills only run when typed.
 
 | Skill | What it does | Try |
 |---|---|---|
-| `full-send` | Proves, reviews, files, babysits and merges a change, once a human approves and required checks pass | "full send" |
-| `full-stop` | Same as `full-send`, but stops when the PR is ready for you to merge | "full stop" |
+| `full-send` | Verifies the change, opens the PR, monitors reviews and merges after human approval and green required checks | "full send" |
+| `full-stop` | Prepares a PR for you to merge and marks it as a draft if you push back | "full stop" |
 | `file-pr` | Files a short PR in the repo's own format | "file a PR" |
 | `babysit-pr` | Watches a PR through CI and review bots, and fixes real findings | "babysit #123" |
 | `takeover` | Finishes someone else's PR, branch or agent thread | "take over #123" |
-| `modernize` | Rebases an old PR and decides if it should still exist | "modernize #123" |
+| `modernize` | Checks whether an old PR still fits and rebases it if it does | "modernize #123" |
+| `catch-up` | Revisits an old thread. Can rebase and push active work or close obsolete PRs and issues from that thread | "catch me up" |
 | `leaving-pr-comments` | Formats comments agents post on GitHub | Used by the other PR skills |
 
 ### Writing
@@ -132,15 +133,16 @@ Type `$<skill>` or name the skill in your prompt. The pstack skills here only ru
 
 | Skill | What it does | Try |
 |---|---|---|
-| `full-send` | Proves, reviews, files, babysits and merges a change, once a human approves and required checks pass | "full send" |
-| `full-stop` | Same as `full-send`, but stops when the PR is ready for you to merge | "full stop" |
+| `full-send` | Verifies the change, opens the PR, monitors reviews and merges after human approval and green required checks | "full send" |
+| `full-stop` | Prepares a PR for you to merge and marks it as a draft if you push back | "full stop" |
 | `file-pr` | Files a short PR in the repo's own format | "file a PR" |
 | `babysit-pr` | Watches a PR through CI and review bots, and fixes real findings | "babysit #123" |
 | `takeover` | Finishes someone else's PR, branch or agent thread | "take over #123" |
-| `modernize` | Rebases an old PR and decides if it should still exist | "modernize #123" |
+| `modernize` | Checks whether an old PR still fits and rebases it if it does | "modernize #123" |
+| `catch-up` | Revisits an old thread. Can rebase and push active work or close obsolete PRs and issues from that thread | "catch me up" |
 | `leaving-pr-comments` | Formats comments agents post on GitHub | Used by the other PR skills |
 | `council` | Three models from different providers review until they agree | "council on this diff" |
-| `sol-loop` | GPT Sol reviews the change in a loop until both agents agree | "sol loop" |
+| `sol-loop` | GPT Sol reviews the change for up to three rounds by default | "sol loop" |
 | `ponytail` | Smallest change that fully solves the task. Starts on any coding task | `$ponytail ultra` |
 | `ponytail-debt` | Lists every `shortcut:` comment as a debt ledger | `$ponytail-debt` |
 | `blast-radius` | Finds what a change breaks outside the diff, and proves the one fact it is safe because of | `$blast-radius of this branch` |
