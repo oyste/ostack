@@ -1,6 +1,6 @@
 ---
 name: sol-loop
-description: Use when the user says "sol loop".
+description: Run focused rounds of code review with GPT Sol when the user asks for a sol loop.
 ---
 
 # sol-loop
@@ -13,9 +13,12 @@ immediately.
 
 ## Reviewer
 
-Use OpenAI's latest GPT Sol model (via `delegate_task` with `role: "review"` in
-T3 Code, or a native Sol subagent outside T3), unless the user names another
-model. One reviewer at a time; it must not start subagents.
+Choose the latest GPT Sol in the available model list unless the user names
+another model. Use a native Codex subagent for a supported model. For another
+provider in T3 Code, check `orchestrator_capabilities` and use `delegate_task`
+with `role: "review"`. If the requested reviewer is unavailable, report the
+gap and ask before substituting. Run one reviewer at a time with no subagents
+of its own.
 
 ## Budget
 
@@ -73,9 +76,9 @@ from review changes, stop immediately and check with the user before doing more.
 Run another round only if a blocker or `should` is still open, or if behavior
 code changed after the last review.
 
-Send a fresh review task (or follow up the saved subagent) with the original
-brief, what you fixed or disputed (with evidence), and the diff since the last
-round. Ask the reviewer to check only open findings and changed code, and mark
+Send a fresh review task with the original brief, what you fixed or disputed
+(with evidence), and the diff since the last round. Ask the reviewer to
+check only open findings and changed code, and mark
 each old ID as `resolved` or `still open: <reason>`.
 
 ## 5. Finish

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Takeover"
+  short_description: "Finish an existing PR, branch, or agent task"

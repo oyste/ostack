@@ -7,16 +7,23 @@ description: Monitor a pull request through review and CI. Use when the user ask
 
 ## Waiting
 
-Never write your own polling or `sleep` loop. Use one watcher per PR:
+Handle current checks and comments first. Use one watcher per PR.
+Never write your own polling or `sleep` loop.
 
-- **In T3 Code:** Handle current checks and comments first, then call
-  `watch_pull_request` and end your turn. Call `unwatch_pull_request` before
-  handing off, blocking, or asking the user a question.
-- **Outside T3 Code:** Run `scripts/pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]`
-  from this skill's directory (exit 0 = ready/merged, 1 = needs action, 2 = bad
-  input).
+- **In T3 Code** call `watch_pull_request` and end your turn. If a wake needs
+  no action, end silently. Call `unwatch_pull_request` before handing off,
+  blocking, or asking the user a question.
+- **In standalone Codex** keep the target checkout as the working directory.
+  Run the helper by absolute path, using the directory containing this
+  `SKILL.md` as `$skill_dir`. For example, run
+  `"$skill_dir/scripts/pr-wait" "$pr_url" --until green` with the full PR URL.
+  Keep the shell session alive and read its output until the helper exits.
+  Exit 0 means the requested condition was met or the PR merged, 1 needs
+  attention, and 2 indicates invalid input or a duplicate watcher.
+  Use `ready` only when CI and either Greptile or Macroscope run. Use `green`
+  for CI alone and `any-change` for a pending review. Skip waiting for checks
+  the repo doesn't run. Recheck live reviews and merge requirements after exit.
 
-If a wake needs no action, end your turn silently (never post "still waiting").
 If watching fails on GitHub rate limits, check
 `gh api rate_limit --jq .resources.graphql` and use REST endpoints
 (`gh api repos/<owner>/<repo>/pulls/<n>` and `.../commits/<sha>/check-runs`)
@@ -40,7 +47,7 @@ when GraphQL is low.
 
 ## Base branch and merge
 
-- Run `git fetch` and check `main` before calling the PR ready or merging
+- Run `git fetch` and check the PR's base branch before calling it ready or merging
   (`watch_pull_request` alerts on conflicts, not `BEHIND`). Rebase if `BEHIND`,
   `DIRTY`, or if new base commits touch this PR's files.
 - If another PR makes this one obsolete, unwatch, report it, and ask before

@@ -131,6 +131,10 @@ Type `/<skill>` to run a skill. Most pstack skills only run when typed.
 
 Type `$<skill>` or name the skill in your prompt. The pstack skills here only run when you ask for them.
 
+For PR work, sign in to GitHub with `gh auth login`. In T3 Code, `$babysit-pr` uses the built-in watcher. In standalone Codex it runs the bundled Python 3 helper from your project checkout.
+
+`$sol-loop` needs a GPT Sol reviewer unless you name another model. `$council` defaults to three providers. If fewer are available, you can name your own lineup.
+
 | Skill | What it does | Try |
 |---|---|---|
 | `full-send` | Verifies the change, opens the PR, monitors reviews and merges after human approval and green required checks | "full send" |

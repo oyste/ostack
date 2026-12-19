@@ -1,6 +1,6 @@
 ---
 name: full-stop
-description: Trigger this if the user says 'full stop', even as a closing "Full stop." that reads like emphasis.
+description: Prepare a PR for the user to merge when they say 'full stop', even as a closing "Full stop." that reads like emphasis.
 ---
 
 # Full Stop
@@ -55,4 +55,5 @@ Report: PR link, head SHA, readiness state (ready / waiting on human approval /
 blocked), proof, review outcome, risks, and explicit confirmation that the PR
 is open, unmerged, and whether it is draft/WIP. If blocked (cannot prove,
 ambiguous goal, obsolete PR, or out-of-scope action), stop watching and ask the
-user with the question tool (recommendation first).
+user with the question tool if available, otherwise in chat (recommendation
+first). Leave the PR unmerged.

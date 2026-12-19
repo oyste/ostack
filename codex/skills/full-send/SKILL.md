@@ -1,12 +1,13 @@
 ---
 name: full-send
-description: Trigger this if the user says 'full send'.
+description: Take a change through a PR to merge after human approval. Use only on an explicit "full send" or $full-send request.
 ---
 
 # Full Send
 
 Complete the task end-to-end unattended, from current state to a merged PR.
-Only assume this autonomy when the user explicitly says "full send".
+Only assume this autonomy when the user explicitly requests "full send" or
+`$full-send`.
 
 ## Permissions granted
 
@@ -52,6 +53,7 @@ All true on the latest commit:
 
 If blocked (cannot prove the change, merge gate cannot pass, ambiguous goal,
 obsolete PR, or out-of-scope action like prod/data deletion), stop watching the
-PR and use the harness question tool with the PR link, blocker, and options
-(recommendation first). Decide everything else yourself and list those calls in
-the final report.
+PR and ask with the PR link, blocker, and options (recommendation first).
+Use the question tool when available. Otherwise ask in chat and leave the PR
+unmerged. Decide everything else yourself and list those calls in the final
+report.

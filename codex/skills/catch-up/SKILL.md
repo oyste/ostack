@@ -1,6 +1,6 @@
 ---
 name: catch-up
-description: Trigger this if the user says 'catch up' or 'catch me up'.
+description: Revisit an old work thread on "catch up" or "catch me up". Can rebase and push active work or close obsolete PRs and issues. Skip for summary-only requests.
 ---
 
 # Catch Up
