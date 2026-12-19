@@ -1,0 +1,5 @@
+interface:
+  display_name: "Swarm"
+  short_description: "Split work across parallel agents"
+policy:
+  allow_implicit_invocation: false

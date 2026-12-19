@@ -1,3 +1,0 @@
-interface:
-  display_name: "Catch Up"
-  short_description: "Update active work or close obsolete PRs and issues"

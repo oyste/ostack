@@ -1,31 +1,50 @@
 #!/usr/bin/env bash
-# Link ostack skills and agents into Claude Code and Codex, and drop stale links.
+# Both clients read the same skill directories directly from this checkout.
 set -euo pipefail
+repo=$(cd "$(dirname "$0")" && pwd -P)
 
-repo=$(cd "$(dirname "$0")" && pwd)
-git -C "$repo" config core.hooksPath .githooks
-
-# link_all <source dir> <glob> <target dir>
-link_all() {
-	local src=$1 glob=$2 dst=$3 item name
-	mkdir -p "$dst"
-	# Remove links into this repo whose target is gone.
-	for item in "$dst"/*; do
-		[[ -L $item && ! -e $item && $(readlink "$item") == "$repo"/* ]] && rm "$item"
-	done
-	for item in "$src"/$glob; do
-		[[ -e $item ]] || continue
-		name=$(basename "$item")
-		if [[ -e $dst/$name && ! -L $dst/$name ]]; then
-			echo "skip $dst/$name (not managed by ostack)"
-			continue
+# Retire only links created by this checkout, including the old split layout.
+clean_links() {
+	local dir=$1 old=$2 link name target
+	for link in "$dir"/*; do
+		[[ -L $link ]] || continue
+		name=${link##*/}
+		target=$(readlink "$link")
+		if [[ $target == "$repo/$old/$name" ||
+			  ( $target == "$repo/skills/$name" && ! -f $target/SKILL.md ) ]]; then
+			rm "$link"
 		fi
-		ln -sfn "$item" "$dst/$name"
 	done
 }
 
-link_all "$repo/claude/skills" '*' ~/.claude/skills
-link_all "$repo/claude/agents" '*.md' ~/.claude/agents
-link_all "$repo/codex/skills" '*' ~/.codex/skills
+install_skills() {
+	local dir=$1 client=$2 file skill link count=0
+	mkdir -p "$dir"
+	clean_links "$dir" "$client/skills"
+	for file in "$repo"/skills/*/SKILL.md; do
+		[[ -f $file ]] || continue
+		skill=${file%/*}
+		link="$dir/${skill##*/}"
+		if [[ -L $link || -e $link ]]; then
+			if [[ ! -L $link || $(readlink "$link") != "$skill" ]]; then
+				echo "Skipping unmanaged path $link" >&2
+				continue
+			fi
+		else
+			ln -s "$skill" "$link"
+		fi
+		count=$((count + 1))
+	done
+	echo "ostack: $count skills in $dir"
+}
 
-echo "ostack: $(find ~/.claude/skills -maxdepth 1 -lname "$repo/*" | wc -l) skills in Claude Code, $(find ~/.codex/skills -maxdepth 1 -lname "$repo/*" | wc -l) in Codex"
+claude_home=${CLAUDE_CONFIG_DIR:-"$HOME/.claude"}
+clean_links "$claude_home/agents" claude/agents
+install_skills "$claude_home/skills" claude
+install_skills "${CODEX_HOME:-$HOME/.codex}/skills" codex
+
+case $(git -C "$repo" config --get core.hooksPath || true) in
+	'') git -C "$repo" config --local core.hooksPath .githooks ;;
+	.githooks) ;;
+	*) echo "Keeping custom Git hooks. Run ./install.sh after pulling." >&2 ;;
+esac

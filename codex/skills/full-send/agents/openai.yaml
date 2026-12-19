@@ -1,4 +1,0 @@
-interface:
-  display_name: "Full Send"
-  short_description: "Verify, open, and merge a PR after human approval"
-  default_prompt: "Use $full-send to take this to a merged PR. I am not watching this thread."

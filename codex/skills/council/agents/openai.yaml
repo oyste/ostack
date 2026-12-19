@@ -1,3 +1,0 @@
-interface:
-  display_name: "Council"
-  short_description: "Run parallel reviews with three models"
