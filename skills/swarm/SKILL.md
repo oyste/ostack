@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: Split work across parallel agents and return one verified result.
+description: Trigger this if the user says 'swarm'.
 disable-model-invocation: true
 ---
 
