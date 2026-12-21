@@ -1,7 +1,6 @@
 ---
 name: swarm
 description: Trigger this if the user says 'swarm'.
-disable-model-invocation: true
 ---
 
 # Swarm
